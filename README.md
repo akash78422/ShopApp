@@ -1,97 +1,104 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# ShopApp
 
-# Getting Started
+A modern React Native mobile application showcasing a premium shopping UI/UX. Built with TypeScript and NativeWind (Tailwind CSS), this is a **UI-only demonstration app** focused on delivering beautiful, performant interfaces without backend integration.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Table of Contents
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Running the App](#running-the-app)
+- [Architecture Overview](#architecture-overview)
+  - [Tech Stack](#tech-stack)
+  - [Project Structure](#project-structure)
+  - [Key Features](#key-features)
 
-## Step 1: Start Metro
+## Getting Started
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Prerequisites
 
-```sh
-# Using npm
-npm start
+Ensure you have the following installed on your development machine:
+- **Node.js** (>= 20.x)
+- **Watchman** (for macOS users)
+- **React Native CLI** (optional, recommended for running commands directly)
+- **JDK 17** (Recommended for React Native 0.73+)
+- **Android Studio** (for Android development)
+- **Xcode** (for iOS development - macOS only)
+- **Ruby** (for CocoaPods)
 
-# OR using Yarn
-yarn start
-```
+### Installation
 
-## Step 2: Build and run your app
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    cd ShopApp
+    ```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+2.  **Install dependencies:**
+    Using npm:
+    ```bash
+    npm install
+    ```
+    Or using Yarn:
+    ```bash
+    yarn install
+    ```
 
-### Android
+3.  **Install iOS pods (macOS only):**
+    ```bash
+    cd ios
+    pod install
+    cd ..
+    ```
 
-```sh
-# Using npm
-npm run android
+### Running the App
 
-# OR using Yarn
-yarn android
-```
+1.  **Start the Metro Bundler:**
+    ```bash
+    npm start
+    ```
 
-### iOS
+2.  **Run on Android:**
+    ```bash
+    npm run android
+    ```
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+3.  **Run on iOS:**
+    ```bash
+    npm run ios
+    ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Architecture Overview
 
-```sh
-bundle install
-```
+### Tech Stack
 
-Then, and every time you update your native dependencies, run:
+-   **Framework:** [React Native](https://reactnative.dev/) (v0.83.1)
+-   **Language:** [TypeScript](https://www.typescriptlang.org/)
+-   **Styling:** [NativeWind](https://www.nativewind.dev/) (Tailwind CSS for React Native)
+-   **Navigation:** [React Navigation](https://reactnavigation.org/) (Stack & Bottom Tabs)
+-   **Animations:** [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+-   **Icons & SVGs:** `react-native-svg`, `react-native-svg-transformer`
+-   **Gesture Handling:** `react-native-gesture-handler`
 
-```sh
-bundle exec pod install
-```
+### Project Structure
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The source code is located in the `src/` directory, following a feature-based and component-driven architecture:
 
-```sh
-# Using npm
-npm run ios
+-   `assets/`: Stores images, fonts, and other static assets.
+-   `components/`: Reusable, presentational UI components (e.g., `ProductCard`, buttons).
+-   `data/`: Static data files or mock data definitions.
+-   `navigation/`: Navigation definitions (stacks, tabs, routing logic).
+-   `screens/`: Container components representing entire screens (`HomeScreen`, `CartScreen`, `ProductDetailsScreen`).
+-   `store/`: Redux store configuration, slices, and selectors for global state management.
+-   `theme/`: Theme-related constants and configuration.
+-   `types/`: Global TypeScript interfaces and type aliases.
+-   `utils/`: Shared utility functions and helpers.
 
-# OR using Yarn
-yarn ios
-```
+### Key Features
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+-   **UI-Focused:** Pure frontend demonstration showcasing modern mobile UI/UX patterns and interactions.
+-   **Type Safety:** Comprehensive TypeScript usage for robust and error-resistant code.
+-   **Modern Styling:** Utilizes NativeWind for utility-first styling, enabling rapid UI development.
+-   **Smooth Animations:** Leverages Reanimated for performant, 60fps animations and gesture-based interactions.
+-   **Component-Based Architecture:** Modular, reusable components for maintainable and scalable code.
