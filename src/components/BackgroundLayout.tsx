@@ -1,10 +1,10 @@
 import React from 'react';
 // Force update
-import { View, StyleSheet, Dimensions, ViewProps } from 'react-native';
+import { View, StyleSheet, ViewProps } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop, Rect, G } from 'react-native-svg';
 import { theme } from '../theme';
 
-const { width, height } = Dimensions.get('window');
+
 
 interface BackgroundLayoutProps extends ViewProps {
     children: React.ReactNode;

@@ -1,13 +1,14 @@
 import React from 'react';
-import { View, Image, ScrollView, SafeAreaView, TouchableOpacity, Dimensions, Alert } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Dimensions, Alert } from 'react-native';
 import { Text } from '../components/Text';
 import { Image as CustomImage } from '../components/Image';
-import Svg, { Path } from 'react-native-svg';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch } from 'react-redux';
 import { RootStackParamList } from '../navigation/types';
-import { theme } from '../theme';
+
 import { ProductDetailsBackground } from '../components/ProductDetailsBackground';
 
 import { ProductDetailsCard } from '../components/ProductDetailsCard';

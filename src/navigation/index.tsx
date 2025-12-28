@@ -2,8 +2,8 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
+import { View, Text } from 'react-native';
+
 import { RootStackParamList, MainTabParamList, HomeStackParamList } from './types';
 import { theme } from '../theme';
 import { Image } from '../components/Image';
