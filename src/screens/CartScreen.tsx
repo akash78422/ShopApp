@@ -1,93 +1,301 @@
-import React from 'react';
-import { View, StyleSheet, FlatList, SafeAreaView, Image, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { View, StyleSheet, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import { Text } from '../components/Text';
-import { useSelector, useDispatch } from 'react-redux';
-import { selectCartItems, selectCartTotal, removeFromCart, updateQuantity } from '../store/slices/cartSlice';
-import { theme } from '../theme';
-import { Button } from '../components/Button';
-import { PriceTag } from '../components/PriceTag';
-import { CartItem } from '../types';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import LinearGradient from 'react-native-linear-gradient';
+import { useNavigation } from '@react-navigation/native';
+import Svg, { Path } from 'react-native-svg';
+import { SwipeToConfirmButton } from '../components/SwipeToConfirmButton';
+import { CartItem } from '../components/CartItem';
 
 const CartScreen = () => {
-    const dispatch = useDispatch();
-    const cartItems = useSelector(selectCartItems);
-    const total = useSelector(selectCartTotal);
+    const navigation = useNavigation();
+    const [promoCode, setPromoCode] = useState('');
 
-    const deliveryFee = cartItems.length > 0 ? 50.00 : 0;
-    const grandTotal = total + deliveryFee;
+    // Static cart items matching the design
+    const staticCartItems = [
+        {
+            id: '1',
+            name: 'PEUGEOT- LR01',
+            price: 1999.99,
+            image: require('../assets/images/whiteCycle.png'),
+            quantity: 1,
+        },
+        {
+            id: '2',
+            name: 'PILOT - CHROMOLY 520',
+            price: 3999.99,
+            image: require('../assets/images/blackCycle.png'),
+            quantity: 1,
+        },
+        {
+            id: '3',
+            name: 'SMITH - Trade',
+            price: 120,
+            image: require('../assets/images/helmet.png'),
+            quantity: 1,
+        },
+    ];
 
-    const handleIncrement = (item: CartItem) => {
-        dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }));
-    };
+    // Static pricing values from design
+    const subtotal = 6119.99;
+    const deliveryFee = 0;
+    const discountPercent = 30;
+    const total = 4283.99;
 
-    const handleDecrement = (item: CartItem) => {
-        if (item.quantity > 1) {
-            dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }));
-        } else {
-            dispatch(removeFromCart(item.id));
-        }
-    };
 
-    const renderItem = ({ item }: { item: CartItem }) => (
-        <View className="flex-row bg-surface p-2 rounded-2xl mb-4 items-center border border-white/5">
-            <View className="w-[60px] h-[60px] bg-black/20 rounded-xl mr-4 p-1">
-                <Image source={{ uri: item.image }} className="w-full h-full" resizeMode="contain" />
-            </View>
-            <View className="flex-1">
-                <Text variant="body" className="font-bold mb-0.5" numberOfLines={1}>{item.name}</Text>
-                <Text variant="small" className="text-textLight">{item.category} Bike</Text>
-                <PriceTag price={item.price} size="s" className="mt-1" />
-            </View>
-            <View className="flex-row items-center bg-background rounded-lg border border-border">
-                <TouchableOpacity className="px-2.5 py-1.5" onPress={() => handleDecrement(item)}>
-                    <Text variant="body">-</Text>
-                </TouchableOpacity>
-                <Text variant="body" className="px-2 font-bold">{item.quantity}</Text>
-                <TouchableOpacity className="px-2.5 py-1.5" onPress={() => handleIncrement(item)}>
-                    <Text variant="body">+</Text>
-                </TouchableOpacity>
-            </View>
-        </View>
-    );
 
     return (
-        <SafeAreaView className="flex-1 bg-background">
-            <View className="p-6 pb-4">
-                <Text variant="h2">My Cart</Text>
+        <SafeAreaView className="flex-1 bg-backgroundDark" edges={['top']}>
+            {/* Header */}
+            <View style={styles.header}>
+                <TouchableOpacity
+                    onPress={() => navigation.goBack()}
+                    style={styles.backButton}
+                >
+                    <LinearGradient
+                        colors={['#34C8E8', '#4E4AF2']}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.backButtonGradient}
+                    >
+                        <Svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <Path
+                                d="M15 18L9 12L15 6"
+                                stroke="#FFFFFF"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </Svg>
+                    </LinearGradient>
+                </TouchableOpacity>
+                <Text style={styles.headerTitle}>My Shopping Cart</Text>
+                <View style={styles.headerSpacer} />
             </View>
 
-            <FlatList
-                data={cartItems}
-                keyExtractor={item => item.id}
-                contentContainerStyle={{ paddingHorizontal: 16 }}
-                renderItem={renderItem}
-                ListEmptyComponent={
-                    <View className="p-8 items-center">
-                        <Text variant="body" className="text-textLight">Your cart is empty</Text>
-                    </View>
-                }
-            />
-
-            {cartItems.length > 0 && (
-                <View className="p-6 bg-surface rounded-t-3xl shadow-lg elevation-8">
-                    <View className="flex-row justify-between mb-2">
-                        <Text variant="body" className="text-textLight">Subtotal</Text>
-                        <PriceTag price={total} size="s" />
-                    </View>
-                    <View className="flex-row justify-between mb-2">
-                        <Text variant="body" className="text-textLight">Delivery</Text>
-                        <PriceTag price={deliveryFee} size="s" />
-                    </View>
-                    <View className="flex-row justify-between mt-2 mb-6 pt-4 border-t border-border">
-                        <Text variant="h4">Total</Text>
-                        <PriceTag price={grandTotal} size="l" />
-                    </View>
-
-                    <Button title="Checkout" />
+            <ScrollView
+                style={{ flex: 1 }}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 }]}
+            >
+                {/* Cart Items */}
+                <View style={styles.cartItemsContainer}>
+                    {staticCartItems.map((item) => (
+                        <CartItem
+                            key={item.id}
+                            id={item.id}
+                            name={item.name}
+                            price={item.price}
+                            image={item.image}
+                            quantity={item.quantity}
+                        />
+                    ))}
                 </View>
-            )}
+
+                {/* Free Shipping Message */}
+                <Text style={styles.freeShippingText}>
+                    Your cart qualifies for free shipping
+                </Text>
+
+                {/* Promo Code Section */}
+                <View style={styles.promoContainer}>
+                    <TextInput
+                        value={promoCode}
+                        onChangeText={setPromoCode}
+                        placeholder="Bike30"
+                        placeholderTextColor="rgba(255, 255, 255, 0.6)"
+                        style={styles.promoInput}
+                    />
+                    <TouchableOpacity
+                        style={styles.applyButton}
+                        activeOpacity={0.8}
+                    >
+                        <LinearGradient
+                            colors={['#34C8E8', '#4E4AF2']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 1 }}
+                            style={styles.applyButtonGradient}
+                        >
+                            <Text style={styles.applyButtonText}>Apply</Text>
+                        </LinearGradient>
+                    </TouchableOpacity>
+                </View>
+
+                {/* Pricing Summary */}
+                <View style={styles.pricingSummary}>
+                    <View style={styles.priceRow}>
+                        <Text style={styles.priceLabel}>Subtotal:</Text>
+                        <Text style={styles.priceValue}>${subtotal.toLocaleString()}</Text>
+                    </View>
+
+                    <View style={styles.priceRow}>
+                        <Text style={styles.priceLabel}>Delivery Fee:</Text>
+                        <Text style={styles.priceValue}>${deliveryFee}</Text>
+                    </View>
+
+                    <View style={styles.priceRow}>
+                        <Text style={styles.priceLabel}>Discount:</Text>
+                        <Text style={styles.priceValue}>{discountPercent}%</Text>
+                    </View>
+
+                    <View style={styles.totalRow}>
+                        <Text style={styles.totalLabel}>Total:</Text>
+                        <Text style={styles.totalValue}>${total.toLocaleString()}</Text>
+                    </View>
+                </View>
+
+                {/* Swipe to Confirm Checkout Button */}
+                <View style={styles.checkoutButton}>
+                    <SwipeToConfirmButton
+                        text="Checkout"
+                        onConfirm={() => {
+                            console.log('Checkout confirmed!');
+                            // Add your checkout logic here
+                        }}
+                    />
+                </View>
+            </ScrollView>
         </SafeAreaView>
     );
 };
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#1F1D2B',
+    },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 24,
+        paddingTop: 24,
+        paddingBottom: 16,
+    },
+    backButton: {
+        width: 50,
+        height: 50,
+    },
+    backButtonGradient: {
+        width: '100%',
+        height: '100%',
+        borderRadius: 12,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    headerTitle: {
+        flex: 1,
+        fontSize: 20,
+        fontWeight: '700',
+        color: '#FFFFFF',
+        textAlign: 'center',
+        fontFamily: 'Poppins-Bold',
+    },
+    headerSpacer: {
+        width: 50,
+    },
+    scrollContent: {
+        paddingBottom: 24,
+    },
+    cartItemsContainer: {
+        paddingHorizontal: 24,
+    },
+    freeShippingText: {
+        fontSize: 14,
+        color: '#9CA3AF',
+        textAlign: 'center',
+        marginTop: 8,
+        marginBottom: 16,
+        fontFamily: 'Poppins-Regular',
+    },
+
+    promoContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginHorizontal: 24,
+        marginBottom: 24,
+        height: 44,
+        backgroundColor: '#242C3B',
+        borderRadius: 8,
+        shadowColor: '#181E29',
+        shadowOffset: { width: 4, height: 10 },
+        shadowOpacity: 1,
+        shadowRadius: 15,
+        elevation: 8,
+    },
+    promoInput: {
+        flex: 1,
+        height: '100%',
+        paddingHorizontal: 16,
+        color: '#FFFFFF',
+        fontSize: 16,
+        fontFamily: 'Poppins-Regular',
+        backgroundColor: 'transparent',
+    },
+    applyButton: {
+        width: 114,
+        height: 44,
+        borderRadius: 10,
+    },
+    applyButtonGradient: {
+        width: '100%',
+        height: '100%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 10,
+    },
+    applyButtonText: {
+        fontSize: 13,
+        fontWeight: '700',
+        color: '#FFFFFF',
+        fontFamily: 'Poppins-Bold',
+    },
+    pricingSummary: {
+        paddingHorizontal: 24,
+        marginBottom: 24,
+    },
+    priceRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginBottom: 12,
+    },
+    priceLabel: {
+        fontSize: 15,
+        color: '#FFFFFF',
+        fontFamily: 'Poppins-Regular',
+        fontWeight: '500',
+    },
+    priceValue: {
+        fontSize: 15,
+        fontWeight: '400',
+        color: '#FFFFFF',
+        fontFamily: 'Poppins-Regular',
+    },
+    totalRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginTop: 8,
+        alignItems: 'center',
+    },
+    totalLabel: {
+        fontSize: 15,
+        fontWeight: '500',
+        color: '#FFFFFF',
+        fontFamily: 'Poppins-Bold',
+    },
+    totalValue: {
+        fontSize: 17,
+        fontWeight: '700',
+        color: '#3B9EFF',
+        fontFamily: 'Poppins-Bold',
+        lineHeight: 32,
+        paddingVertical: 4,
+    },
+    checkoutButton: {
+        marginBottom: 24,
+        width: 174,
+        alignSelf: 'center',
+    },
+});
 
 export default CartScreen;

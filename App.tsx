@@ -8,6 +8,7 @@ import AppNavigator from './src/navigation';
 import { theme } from './src/theme';
 import { cssInterop } from "nativewind";
 import LinearGradient from "react-native-linear-gradient";
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 cssInterop(LinearGradient, {
   className: {
@@ -17,12 +18,15 @@ cssInterop(LinearGradient, {
 
 function App(): React.JSX.Element {
   return (
-    <Provider store={store}>
-      <SafeAreaProvider>
-        <StatusBar barStyle="dark-content" backgroundColor={theme.colors.background} />
-        <AppNavigator />
-      </SafeAreaProvider>
-    </Provider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <SafeAreaProvider>
+          <StatusBar barStyle="dark-content" backgroundColor={theme.colors.background} />
+          <AppNavigator />
+        </SafeAreaProvider>
+      </Provider>
+    </GestureHandlerRootView>
+
   );
 }
 
