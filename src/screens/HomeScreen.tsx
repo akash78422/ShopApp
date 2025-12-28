@@ -67,11 +67,11 @@ const HomeScreen = () => {
                     data={filteredProducts}
                     numColumns={2}
                     keyExtractor={item => item.id}
-                    contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 100 }}
-                    columnWrapperStyle={{ justifyContent: 'space-between', gap: 16 }}
+                    contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 100 }}
+                    columnWrapperStyle={{ justifyContent: 'space-between', gap: 12 }}
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item, index }) => (
-                        <View style={{ flex: 1, marginTop: index % 2 === 0 ? 35 : 0 }}>
+                        <View style={{ flex: 1, marginTop: index % 2 === 0 ? 40 : 0 }}>
                             <ProductCard
                                 product={item}
                                 onPress={() => navigation.navigate('ProductDetails', { product: item })}
