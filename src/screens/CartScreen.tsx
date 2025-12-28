@@ -5,9 +5,10 @@ import { Image } from '../components/Image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
-import Svg, { Path } from 'react-native-svg';
+
 import { SwipeToConfirmButton } from '../components/SwipeToConfirmButton';
 import { CartItem } from '../components/CartItem';
+import { theme } from '../theme';
 
 const CartScreen = () => {
     const navigation = useNavigation();
@@ -47,7 +48,7 @@ const CartScreen = () => {
 
 
     return (
-        <SafeAreaView className="flex-1 bg-backgroundDark" edges={['top']}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.backgroundCart }} edges={['top']}>
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity
@@ -55,7 +56,7 @@ const CartScreen = () => {
                     style={styles.backButton}
                 >
                     <LinearGradient
-                        colors={['#34C8E8', '#4E4AF2']}
+                        colors={theme.colors.gradientAction}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 1, y: 1 }}
                         style={styles.backButtonGradient}
@@ -97,7 +98,7 @@ const CartScreen = () => {
                         value={promoCode}
                         onChangeText={setPromoCode}
                         placeholder="Bike30"
-                        placeholderTextColor="rgba(255, 255, 255, 0.6)"
+                        placeholderTextColor={theme.colors.textDim}
                         style={styles.promoInput}
                     />
                     <TouchableOpacity
@@ -105,7 +106,7 @@ const CartScreen = () => {
                         activeOpacity={0.8}
                     >
                         <LinearGradient
-                            colors={['#34C8E8', '#4E4AF2']}
+                            colors={theme.colors.gradientAction}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                             style={styles.applyButtonGradient}
@@ -154,10 +155,7 @@ const CartScreen = () => {
 };
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#1F1D2B',
-    },
+
     header: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -180,7 +178,7 @@ const styles = StyleSheet.create({
         flex: 1,
         fontSize: 24,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         textAlign: 'center',
         fontFamily: 'Poppins-Bold',
         lineHeight: 36,
@@ -196,7 +194,7 @@ const styles = StyleSheet.create({
     },
     freeShippingText: {
         fontSize: 14,
-        color: '#9CA3AF',
+        color: theme.colors.textMuted,
         textAlign: 'center',
         marginTop: 8,
         marginBottom: 16,
@@ -208,10 +206,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginHorizontal: 24,
         marginBottom: 24,
+
         height: 44,
-        backgroundColor: '#242C3B',
+        backgroundColor: theme.colors.background,
         borderRadius: 8,
-        shadowColor: '#181E29',
+        shadowColor: theme.colors.backgroundDark,
         shadowOffset: { width: 4, height: 10 },
         shadowOpacity: 1,
         shadowRadius: 15,
@@ -221,7 +220,7 @@ const styles = StyleSheet.create({
         flex: 1,
         height: '100%',
         paddingHorizontal: 16,
-        color: '#FFFFFF',
+        color: theme.colors.text,
         fontSize: 16,
         fontFamily: 'Poppins-Regular',
         backgroundColor: 'transparent',
@@ -241,7 +240,7 @@ const styles = StyleSheet.create({
     applyButtonText: {
         fontSize: 13,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         fontFamily: 'Poppins-Bold',
     },
     pricingSummary: {
@@ -255,14 +254,14 @@ const styles = StyleSheet.create({
     },
     priceLabel: {
         fontSize: 15,
-        color: '#FFFFFF',
+        color: theme.colors.text,
         fontFamily: 'Poppins-Regular',
         fontWeight: '500',
     },
     priceValue: {
         fontSize: 15,
         fontWeight: '400',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         fontFamily: 'Poppins-Regular',
     },
     totalRow: {
@@ -274,13 +273,13 @@ const styles = StyleSheet.create({
     totalLabel: {
         fontSize: 15,
         fontWeight: '500',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         fontFamily: 'Poppins-Bold',
     },
     totalValue: {
         fontSize: 17,
         fontWeight: '700',
-        color: '#3B9EFF',
+        color: theme.colors.textActive,
         fontFamily: 'Poppins-Bold',
         lineHeight: 32,
         paddingVertical: 4,

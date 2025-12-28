@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, Image as RNImage } from 'react-native';
+import { View, FlatList, TouchableOpacity } from 'react-native';
 import { Image as CustomImage } from '../components/Image';
 import { Text } from '../components/Text';
 import { SafeAreaView } from 'react-native-safe-area-context';

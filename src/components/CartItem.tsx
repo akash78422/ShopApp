@@ -3,6 +3,7 @@ import { View, TouchableOpacity, Image as RNImage, StyleSheet } from 'react-nati
 import { Text } from './Text';
 import { Image as CustomImage } from './Image';
 import LinearGradient from 'react-native-linear-gradient';
+import { theme } from '../theme';
 
 interface CartItemProps {
     id: string;
@@ -55,7 +56,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                             style={styles.touchableControl}
                         >
                             <LinearGradient
-                                colors={['#34C8E8', '#4E4AF2']}
+                                colors={theme.colors.gradientAction}
                                 start={{ x: 0, y: 0 }}
                                 end={{ x: 1, y: 1 }}
                                 style={styles.gradientButton}
@@ -86,17 +87,16 @@ export const CartItem: React.FC<CartItemProps> = ({
 
 const styles = StyleSheet.create({
     container: {
-        // Removed card background and shadows
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: 20,
         borderBottomWidth: 1,
-        borderBottomColor: 'rgba(255, 255, 255, 0.1)', // Subtle separator line
+        borderBottomColor: theme.colors.divider,
     },
     imageContainer: {
         width: 100,
         height: 100,
-        backgroundColor: '#353F54', // Keep background for image container only
+        backgroundColor: theme.colors.surface,
         borderRadius: 20,
         alignItems: 'center',
         justifyContent: 'center',
@@ -108,14 +108,14 @@ const styles = StyleSheet.create({
     contentContainer: {
         flex: 1,
         marginLeft: 16,
-        height: 100, // Match image height for vertical alignment
+        height: 100,
         justifyContent: 'space-between',
         paddingVertical: 4,
     },
     title: {
         fontSize: 16,
         fontFamily: 'Poppins-Bold',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         textTransform: 'uppercase',
         lineHeight: 24,
     },
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     price: {
         fontSize: 16,
         fontFamily: 'Poppins-Medium',
-        color: '#3C9EEA'
+        color: theme.colors.textPrice
     },
     controls: {
         flexDirection: 'row',
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
     darkButton: {
         width: '100%',
         height: '100%',
-        backgroundColor: '#353F54', // Updated to match image container or surface
+        backgroundColor: theme.colors.surface,
         borderRadius: 8,
         alignItems: 'center',
         justifyContent: 'center',
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     quantity: {
         fontSize: 16,
         fontFamily: 'Poppins-SemiBold',
-        color: '#FFFFFF',
+        color: theme.colors.text,
         marginHorizontal: 12,
         minWidth: 10,
         textAlign: 'center',

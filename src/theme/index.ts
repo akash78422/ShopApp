@@ -10,6 +10,9 @@ export const theme = {
         success: '#00B894',
         danger: '#FF4757',
 
+        divider: 'rgba(255, 255, 255, 0.1)',
+        textDim: 'rgba(255, 255, 255, 0.6)',
+
         // Gradient definitions (start/end colors)
         gradientPrimary: ['#37B6E9', '#4B4CED'],
         gradientSecondary: ['#353F54', '#242C3B'], // Subtle surface gradient
@@ -17,6 +20,23 @@ export const theme = {
 
         // Exact Layout Colors
         backgroundDark: '#1E232E', // Deep Charcoal/Navy
+        backgroundCart: '#1F1D2B',
+
+        // Component Specific
+        cardDetails: '#2B3144',
+        tabActive: '#353A4F',
+        tabInactive: '#212635',
+        footer: '#232939',
+
+        // Text & Accents
+        textActive: '#3CA4EB',
+        textPrice: '#3C9EEA',
+        textInactive: '#6D7485',
+        textDesc: '#8FA1B8',
+        textMuted: '#9CA3AF',
+
+        // Gradients
+        gradientAction: ['#34C8E8', '#4E4AF2'],
     },
     spacing: {
         xs: 4,

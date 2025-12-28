@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Pressable, ViewStyle } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
+import { theme } from '../theme';
 import LinearGradient from 'react-native-linear-gradient';
 
 // Interface matching the product object structure expected
@@ -15,18 +16,7 @@ interface ProductDetailsCardProps {
     onAddToCart?: () => void;
 }
 
-const COLORS = {
-    cardBg: '#2B3144', // Dark Navy/Charcoal
-    tabActiveBg: '#353A4F', // Slightly brighter
-    tabInactiveBg: '#212635', // Darker muted
-    textActive: '#3CA4EB', // Blue
-    textInactive: '#6D7485', // Grey
-    textWhite: '#FFFFFF',
-    textDesc: '#8FA1B8', // Light Grey
-    footerBg: '#232939', // Dark tone for footer
-    buttonGradientStart: '#34C8E8',
-    buttonGradientEnd: '#4E4AF2',
-};
+
 
 export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product, onAddToCart }) => {
     const [activeTab, setActiveTab] = useState<'description' | 'specs'>('description');
@@ -35,7 +25,7 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
         <View
             className="w-full rounded-[40px] overflow-hidden"
             style={{
-                backgroundColor: COLORS.cardBg,
+                backgroundColor: theme.colors.cardDetails,
                 shadowColor: '#000',
                 shadowOffset: { width: 0, height: -10 },
                 shadowOpacity: 0.3,
@@ -51,24 +41,30 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                 <View className="flex-row justify-between mb-8">
                     <Pressable
                         onPress={() => setActiveTab('description')}
-                        className={`flex-1 items-center justify-center py-4 rounded-2xl mr-3 ${activeTab === 'description' ? 'bg-[#353A4F]' : 'bg-[#212635]'}`}
-                        style={activeTab === 'description' ? {
-                            shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 4
-                        } : {}}
+                        className="flex-1 items-center justify-center py-4 rounded-2xl mr-3"
+                        style={[
+                            { backgroundColor: activeTab === 'description' ? theme.colors.tabActive : theme.colors.tabInactive },
+                            activeTab === 'description' ? {
+                                shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 4
+                            } : {}
+                        ]}
                     >
-                        <Text className={`font-bold text-lg ${activeTab === 'description' ? 'text-[#3CA4EB]' : 'text-[#6D7485]'}`}>
+                        <Text style={{ color: activeTab === 'description' ? theme.colors.textActive : theme.colors.textInactive }} className="font-bold text-lg">
                             Description
                         </Text>
                     </Pressable>
 
                     <Pressable
                         onPress={() => setActiveTab('specs')}
-                        className={`flex-1 items-center justify-center py-4 rounded-2xl ml-3 ${activeTab === 'specs' ? 'bg-[#353A4F]' : 'bg-[#212635]'}`}
-                        style={activeTab === 'specs' ? {
-                            shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 4
-                        } : {}}
+                        className="flex-1 items-center justify-center py-4 rounded-2xl ml-3"
+                        style={[
+                            { backgroundColor: activeTab === 'specs' ? theme.colors.tabActive : theme.colors.tabInactive },
+                            activeTab === 'specs' ? {
+                                shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 5, elevation: 4
+                            } : {}
+                        ]}
                     >
-                        <Text className={`font-bold text-lg ${activeTab === 'specs' ? 'text-[#3CA4EB]' : 'text-[#6D7485]'}`}>
+                        <Text style={{ color: activeTab === 'specs' ? theme.colors.textActive : theme.colors.textInactive }} className="font-bold text-lg">
                             Specification
                         </Text>
                     </Pressable>
@@ -86,29 +82,30 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                     contentContainerStyle={{ paddingBottom: 100 }}
                 >
                     {activeTab === 'description' ? (
-                        <Text className="text-[#8FA1B8] text-base leading-7 text-left">
+                        <Text style={{ color: theme.colors.textDesc }} className="text-base leading-7 text-left">
                             {product.description}
                         </Text>
                     ) : (
                         <View>
                             {/* Simple Logic for Specs placeholder if needed, adhering to strict UI constraints */}
                             {product.specs && Object.entries(product.specs).map(([key, value]) => (
-                                <View key={key} className="flex-row justify-between py-2 border-b border-[#353A4F]">
-                                    <Text className="text-[#8FA1B8] font-medium">{key}</Text>
-                                    <Text className="text-white font-bold">{String(value)}</Text>
+                                <View key={key} className="flex-row justify-between py-2 border-b" style={{ borderBottomColor: theme.colors.tabActive }}>
+                                    <Text style={{ color: theme.colors.textDesc }} className="font-medium">{key}</Text>
+                                    <Text style={{ color: theme.colors.text }} className="font-bold">{String(value)}</Text>
                                 </View>
                             ))}
                         </View>
                     )}
                 </ScrollView>
 
-            </View>
+            </View >
 
             {/* Bottom Price Bar (Fixed and Full Width) */}
             <View
-                className="absolute bottom-0 left-0 right-0 flex-row items-center justify-between px-8 py-5 bg-[#232939] rounded-t-[40px]"
+                className="absolute bottom-0 left-0 right-0 flex-row items-center justify-between px-8 py-5 rounded-t-[40px]"
+                style={{ backgroundColor: theme.colors.footer }}
             >
-                <Text className="text-[#3CA4EB] text-2xl font-bold" numberOfLines={1} adjustsFontSizeToFit>
+                <Text style={{ color: theme.colors.textActive }} className="text-2xl font-bold" numberOfLines={1} adjustsFontSizeToFit>
                     $ {product.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </Text>
 
@@ -117,7 +114,7 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                     className="flex-1 ml-6"
                 >
                     <LinearGradient
-                        colors={[COLORS.buttonGradientStart, COLORS.buttonGradientEnd]}
+                        colors={theme.colors.gradientAction}
                         start={{ x: 0, y: 0 }}
                         end={{ x: 0, y: 1 }}
                         className="h-[55px] justify-center items-center rounded-[15px]"
