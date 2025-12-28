@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     price: {
         fontSize: 16,
         fontFamily: 'Poppins-Medium',
-        color: '#34C8E8',
+        color: '#3C9EEA'
     },
     controls: {
         flexDirection: 'row',

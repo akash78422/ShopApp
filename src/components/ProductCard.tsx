@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, Image, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { Product } from '../types';
+import SvgImage from './SvgImage';
 
 interface ProductCardProps {
     product: Product;
@@ -45,14 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
                 <View style={styles.content}>
                     {/* Heart Icon */}
                     <Pressable style={styles.heartContainer}>
-                        <Svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                            <Path
-                                d="M10 17.5C10 17.5 2.5 13 2.5 7.5C2.5 5.5 4 3.5 6.5 3.5C8 3.5 9.5 4.5 10 6C10.5 4.5 12 3.5 13.5 3.5C16 3.5 17.5 5.5 17.5 7.5C17.5 13 10 17.5 10 17.5Z"
-                                stroke="#6FA8FF"
-                                strokeWidth="1.5"
-                                fill="none"
-                            />
-                        </Svg>
+                        <SvgImage name="filledHeart" size={20} color="#6FA8FF" />
                     </Pressable>
 
                     {/* Product Image */}

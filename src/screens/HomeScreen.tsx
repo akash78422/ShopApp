@@ -28,7 +28,7 @@ const HomeScreen = () => {
         <BackgroundLayout>
             <SafeAreaView className="flex-1" edges={['top']}>
                 <View className="flex-row justify-between items-center px-6 pt-6 pb-4">
-                    <Text className="font-poppins-bold text-[20px] leading-[20px] text-white">Choose Your Bike</Text>
+                    <Text className="font-poppins-bold text-[24px] leading-[32px] text-white">Choose Your Bike</Text>
                     <TouchableOpacity className="rounded-xl shadow-md" style={theme.shadows.glow}>
                         <LinearGradient
                             colors={theme.colors.gradientPrimary}

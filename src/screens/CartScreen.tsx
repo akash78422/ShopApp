@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import { Text } from '../components/Text';
+import { Image } from '../components/Image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
@@ -59,15 +60,7 @@ const CartScreen = () => {
                         end={{ x: 1, y: 1 }}
                         style={styles.backButtonGradient}
                     >
-                        <Svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <Path
-                                d="M15 18L9 12L15 6"
-                                stroke="#FFFFFF"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </Svg>
+                        <Image name="arrow" type="svg" size={24} color="#FFFFFF" />
                     </LinearGradient>
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>My Shopping Cart</Text>
@@ -185,11 +178,12 @@ const styles = StyleSheet.create({
     },
     headerTitle: {
         flex: 1,
-        fontSize: 20,
+        fontSize: 24,
         fontWeight: '700',
         color: '#FFFFFF',
         textAlign: 'center',
         fontFamily: 'Poppins-Bold',
+        lineHeight: 36,
     },
     headerSpacer: {
         width: 50,

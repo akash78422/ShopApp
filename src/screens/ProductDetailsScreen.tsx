@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Image, ScrollView, SafeAreaView, TouchableOpacity, Dimensions, Alert } from 'react-native';
+import { Text } from '../components/Text';
+import { Image as CustomImage } from '../components/Image';
 import Svg, { Path } from 'react-native-svg';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -42,17 +44,12 @@ const ProductDetailsScreen = () => {
                             end={{ x: 1, y: 1 }}
                             className="w-full h-full rounded-xl items-center justify-center"
                         >
-                            <Svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <Path
-                                    d="M19 12H5M5 12L12 19M5 12L12 5"
-                                    stroke="#FFFFFF"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </Svg>
+                            <CustomImage name="arrow" type="svg" size={24} color="#FFFFFF" />
                         </LinearGradient>
                     </TouchableOpacity>
+                    <Text className="flex-1 text-center text-white font-poppins-bold text-[24px] leading-[36px]" numberOfLines={1}>
+                        {product.name}
+                    </Text>
                     <View style={{ width: 50 }} />
                 </View>
 
