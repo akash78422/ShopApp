@@ -35,8 +35,7 @@ export const BackgroundLayout: React.FC<BackgroundLayoutProps> = ({ children, st
                         </LinearGradient>
                     </Defs>
 
-                    {/* Layer 1: Solid Dark Background */}
-                    {/* Ensure full coverage */}
+
                     <Rect
                         x="-100"
                         y="-100"
@@ -45,8 +44,7 @@ export const BackgroundLayout: React.FC<BackgroundLayoutProps> = ({ children, st
                         fill={theme.colors.backgroundDark}
                     />
 
-                    {/* Layer 2: Exact User Shape */}
-                    {/* Moved down further as per user request */}
+
                     <G y="150">
                         <Path
                             d="M242.5 167.5L322 0L393.5 59.5V720.5L-20 705L242.5 167.5Z"

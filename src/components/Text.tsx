@@ -14,7 +14,7 @@ export const Text: React.FC<TextComponentProps> = ({
     className = '',
     children,
     style,
-    adjustsFontSizeToFit = false, // Changed default to false to be safer, or true if requested. Snippet had true.
+    adjustsFontSizeToFit = false,
     minimumFontScale = 0.5,
     ...props
 }) => {
@@ -32,7 +32,7 @@ export const Text: React.FC<TextComponentProps> = ({
 
     const selectedVariant = variantStyles[variant] || variantStyles.body;
 
-    // Android specific text fixes
+
     const androidStyle: StyleProp<TextStyle> = Platform.OS === 'android' ? {
         includeFontPadding: false,
         textAlignVertical: 'center',

@@ -7,11 +7,7 @@ const HEIGHT = 90;
 const SLANT_OFFSET = 20; // The difference in height between left and right
 
 export const TabBarBackground = () => {
-    // Path definition:
-    // Start bottom-left (0, HEIGHT)
-    // Line to bottom-right (width, HEIGHT)
-    // Line to top-right (width, 0)
-    // Line to top-left (0, SLANT_OFFSET) - this creates the slant where left is lower height (higher Y value)
+
     const path = `
         M 0 ${HEIGHT}
         L ${width} ${HEIGHT}
@@ -29,7 +25,6 @@ export const TabBarBackground = () => {
                 </LinearGradient>
             </Defs>
             <Path d={path} fill="url(#tab_grad)" />
-            {/* Optional: border-top line if needed using stroke */}
         </Svg>
     );
 };

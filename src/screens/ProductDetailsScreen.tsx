@@ -32,7 +32,6 @@ const ProductDetailsScreen = () => {
     return (
         <ProductDetailsBackground>
             <SafeAreaView className="flex-1">
-                {/* Header */}
                 <View className="flex-row justify-between items-center px-6 pt-6 z-10">
                     <TouchableOpacity
                         onPress={() => navigation.goBack()}
@@ -53,17 +52,15 @@ const ProductDetailsScreen = () => {
                     <View style={{ width: 50 }} />
                 </View>
 
-                {/* Main ScrollView with Content */}
                 <ScrollView
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 40 }}
                 >
-                    {/* Hero Image Section */}
                     <View className="items-center justify-center mt-4 mb-6" style={{ height: 320 }}>
                         <Product360View width={width * 0.9} height={320} />
                     </View>
 
-                    {/* New Product Details Card */}
+
 
                 </ScrollView>
             </SafeAreaView>

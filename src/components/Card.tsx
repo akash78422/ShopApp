@@ -8,8 +8,7 @@ interface CardProps extends ViewProps {
 
 const styles = {
     elevation: {
-        // NativeWind doesn't handle shadow complexity well inline for cross-platform
-        // retaining theme shadow usage via style prop for now using existing theme object
+        elevation: {}
     }
 } as const;
 

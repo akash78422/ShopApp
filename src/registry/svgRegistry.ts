@@ -1,7 +1,7 @@
 import React from 'react';
 import { SvgProps } from 'react-native-svg';
 
-// Import existing SVGs
+
 import ArrowSvg from '../assets/svg/arrow.svg';
 import CartSvg from '../assets/svg/cart.svg';
 import CycleSvg from '../assets/svg/cycle.svg';

@@ -12,7 +12,7 @@ import HomeScreen from '../screens/HomeScreen';
 import CartScreen from '../screens/CartScreen';
 import ProductDetailsScreen from '../screens/ProductDetailsScreen';
 
-// Placeholder Screens
+
 const ProfileScreen = () => (
     <View className="flex-1 bg-background items-center justify-center">
         <Text className="text-xl font-bold text-text">Profile Screen</Text>
@@ -43,19 +43,17 @@ function HomeStackNavigator() {
     );
 }
 
-import { ActiveTabShape } from '../components/ActiveTabShape';
+
 import { TabBarBackground } from '../components/TabBarBackground';
 import { TabItem } from './TabItem';
 
-// ... (previous imports)
+
 
 const CustomTabBar = ({ state, descriptors, navigation }: any) => {
     return (
         <View className="absolute bottom-0 left-0 right-0 h-[90px]" style={{ overflow: 'visible' }}>
-            {/* Gradient Background Layer */}
             <TabBarBackground />
 
-            {/* Tab Content Layer */}
             <View className="flex-1 flex-row items-center justify-around pb-6" style={{ overflow: 'visible' }}>
                 {state.routes.map((route: any, index: number) => {
                     const { options } = descriptors[route.key];
@@ -73,7 +71,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
                         }
                     };
 
-                    // Icon Mapping
+
                     let iconName = 'cycle';
                     if (route.name === 'Map') iconName = 'map';
                     if (route.name === 'CartStack') iconName = 'cart';

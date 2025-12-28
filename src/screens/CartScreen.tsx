@@ -14,7 +14,6 @@ const CartScreen = () => {
     const navigation = useNavigation();
     const [promoCode, setPromoCode] = useState('');
 
-    // Static cart items matching the design
     const staticCartItems = [
         {
             id: '1',
@@ -39,7 +38,6 @@ const CartScreen = () => {
         },
     ];
 
-    // Static pricing values from design
     const subtotal = 6119.99;
     const deliveryFee = 0;
     const discountPercent = 30;
@@ -49,7 +47,6 @@ const CartScreen = () => {
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.backgroundCart }} edges={['top']}>
-            {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity
                     onPress={() => navigation.goBack()}
@@ -73,7 +70,6 @@ const CartScreen = () => {
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 }]}
             >
-                {/* Cart Items */}
                 <View style={styles.cartItemsContainer}>
                     {staticCartItems.map((item) => (
                         <CartItem
@@ -87,12 +83,10 @@ const CartScreen = () => {
                     ))}
                 </View>
 
-                {/* Free Shipping Message */}
                 <Text style={styles.freeShippingText}>
                     Your cart qualifies for free shipping
                 </Text>
 
-                {/* Promo Code Section */}
                 <View style={styles.promoContainer}>
                     <TextInput
                         value={promoCode}
@@ -116,7 +110,6 @@ const CartScreen = () => {
                     </TouchableOpacity>
                 </View>
 
-                {/* Pricing Summary */}
                 <View style={styles.pricingSummary}>
                     <View style={styles.priceRow}>
                         <Text style={styles.priceLabel}>Subtotal:</Text>
@@ -139,7 +132,6 @@ const CartScreen = () => {
                     </View>
                 </View>
 
-                {/* Swipe to Confirm Checkout Button */}
                 <View style={styles.checkoutButton}>
                     <SwipeToConfirmButton
                         text="Checkout"

@@ -26,19 +26,10 @@ const Product360View: React.FC<Product360ViewProps> = ({ width, height }) => {
             startX.value = 0;
         })
         .onUpdate((e) => {
-            // Sensitivity control: Change image every 10 pixels of drag
             const sensitivity = 5;
             const delta = Math.floor((e.translationX - startX.value) / sensitivity);
 
             if (Math.abs(delta) >= 1) {
-                // Dragging Left (negative translation) -> Next Image (increase index)
-                // Dragging Right (positive translation) -> Previous Image (decrease index)
-                // Wait, typically dragging left rotates object left, meaning we see right side?
-                // It depends on how images were shot. 
-                // Usually: Drag Right -> Rotate Right -> increasing index (or decreasing).
-                // Let's assume Drag Right (Positive) -> Previous Index (spin counter-clockwise)
-                // Let's try direct mapping first: -delta (Left Drag) -> +Index.
-
                 runOnJS(updateIndex)(-delta);
                 startX.value = e.translationX;
             }

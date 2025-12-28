@@ -1,11 +1,11 @@
 export const theme = {
     colors: {
-        background: '#242C3B', // Dark Navy Background
-        surface: '#353F54', // Card Surface
-        primary: '#4B4CED', // Vibrant Blue/Purple
-        secondary: '#37B6E9', // Cyan
-        text: '#FFFFFF', // White text for dark mode
-        textLight: '#A0A5B1', // Light Grey for secondary text
+        background: '#242C3B',
+        surface: '#353F54',
+        primary: '#4B4CED',
+        secondary: '#37B6E9',
+        text: '#FFFFFF',
+        textLight: '#A0A5B1',
         border: '#2C3545',
         success: '#00B894',
         danger: '#FF4757',
@@ -13,29 +13,28 @@ export const theme = {
         divider: 'rgba(255, 255, 255, 0.1)',
         textDim: 'rgba(255, 255, 255, 0.6)',
 
-        // Gradient definitions (start/end colors)
+
         gradientPrimary: ['#37B6E9', '#4B4CED'],
-        gradientSecondary: ['#353F54', '#242C3B'], // Subtle surface gradient
+        gradientSecondary: ['#353F54', '#242C3B'],
         gradientGlass: ['rgba(53, 63, 84, 0.6)', 'rgba(53, 63, 84, 0.3)'],
 
-        // Exact Layout Colors
-        backgroundDark: '#1E232E', // Deep Charcoal/Navy
+        backgroundDark: '#1E232E',
         backgroundCart: '#1F1D2B',
 
-        // Component Specific
+
         cardDetails: '#2B3144',
         tabActive: '#353A4F',
         tabInactive: '#212635',
         footer: '#232939',
 
-        // Text & Accents
+
         textActive: '#3CA4EB',
         textPrice: '#3C9EEA',
         textInactive: '#6D7485',
         textDesc: '#8FA1B8',
         textMuted: '#9CA3AF',
 
-        // Gradients
+
         gradientAction: ['#34C8E8', '#4E4AF2'],
     },
     spacing: {

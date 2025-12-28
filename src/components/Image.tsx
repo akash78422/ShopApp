@@ -21,7 +21,7 @@ interface BaseImageProps {
     size?: DimensionValue;
     resizeMode?: ImageResizeMode;
     style?: ImageStyle;
-    className?: string; // Add className prop for NativeWind
+    className?: string;
     color?: string;
 }
 

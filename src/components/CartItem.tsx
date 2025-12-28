@@ -26,7 +26,6 @@ export const CartItem: React.FC<CartItemProps> = ({
 }) => {
     return (
         <View style={styles.container}>
-            {/* Image Container */}
             <View style={styles.imageContainer}>
                 <RNImage
                     source={image}
@@ -35,21 +34,17 @@ export const CartItem: React.FC<CartItemProps> = ({
                 />
             </View>
 
-            {/* Content Container */}
             <View style={styles.contentContainer}>
-                {/* Product Name */}
                 <Text style={styles.title} numberOfLines={2}>
                     {name}
                 </Text>
 
-                {/* Price and Controls Details */}
                 <View style={styles.bottomRow}>
                     <Text style={styles.price}>
                         $ {price.toLocaleString()}
                     </Text>
 
                     <View style={styles.controls}>
-                        {/* Plus Button */}
                         <TouchableOpacity
                             onPress={onIncrement}
                             activeOpacity={0.8}
@@ -65,10 +60,8 @@ export const CartItem: React.FC<CartItemProps> = ({
                             </LinearGradient>
                         </TouchableOpacity>
 
-                        {/* Quantity */}
                         <Text style={styles.quantity}>{quantity}</Text>
 
-                        {/* Minus Button */}
                         <TouchableOpacity
                             onPress={onDecrement}
                             activeOpacity={0.8}

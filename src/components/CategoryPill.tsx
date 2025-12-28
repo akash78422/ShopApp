@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
         ...theme.shadows.glow,
     },
     glassContainer: {
-        backgroundColor: 'rgba(30, 38, 56, 0.5)', // More transparent
+        backgroundColor: 'rgba(30, 38, 56, 0.5)',
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.05)',
     }

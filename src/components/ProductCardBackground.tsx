@@ -41,7 +41,6 @@ export const ProductCardBackground: React.FC<ProductCardBackgroundProps> = ({ ch
                 <Path
                     d="M20 95.1543C20 85.0394 27.552 76.5168 37.5934 75.2996L162.593 60.1481C174.506 58.7041 185 68.0028 185 80.0028V259.71C185 269.825 177.448 278.348 167.407 279.565L42.4067 294.716C30.4938 296.16 20 286.862 20 274.862V95.1543Z"
                     fill="url(#paint0_linear_1_74)"
-                // filter="url(#filter0_dd_1_74)" // SVG Filters might not work on native reliably, keeping code but might need native shadow fallback
                 />
                 <Path
                     d="M162.714 61.1411C174.031 59.7695 184 68.6026 184 80.0025V259.71C184 269.319 176.825 277.416 167.286 278.572L42.2861 293.723C30.9691 295.095 21.0002 286.262 21 274.862V95.1538C21.0002 85.5449 28.1747 77.4488 37.7139 76.2925L162.714 61.1411Z"

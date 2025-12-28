@@ -13,7 +13,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
     return (
         <TouchableOpacity onPress={onPress} activeOpacity={0.9}>
             <View style={styles.container}>
-                {/* SVG Background Shape */}
                 <Svg width="100%" height="100%" viewBox="55 55 175 245" fill="none" style={StyleSheet.absoluteFill} preserveAspectRatio="none">
                     <Defs>
                         <LinearGradient id="cardGradient" x1="119.5" y1="121.167" x2="155.716" y2="262.152" gradientUnits="userSpaceOnUse">
@@ -27,13 +26,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
                         </LinearGradient>
                     </Defs>
 
-                    {/* Main Card Path */}
                     <Path
                         d="M60 95.1543C60 85.0393 67.552 76.5167 77.5934 75.2996L202.593 60.1481C214.506 58.7041 225 68.0027 225 80.0028V259.71C225 269.825 217.448 278.348 207.407 279.565L82.4067 294.716C70.4938 296.16 60 286.862 60 274.861V95.1543Z"
                         fill="url(#cardGradient)"
                     />
 
-                    {/* Border Stroke */}
                     <Path
                         d="M202.714 61.1411C214.031 59.7694 224 68.6026 224 80.0024V259.71C224 269.319 216.825 277.416 207.286 278.572L82.2861 293.723C70.9691 295.095 61.0002 286.262 61 274.862V95.1538C61.0002 85.5448 68.1747 77.4487 77.7139 76.2925L202.714 61.1411Z"
                         stroke="url(#borderGradient)"
@@ -42,14 +39,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
                     />
                 </Svg>
 
-                {/* Content Overlay */}
                 <View style={styles.content}>
-                    {/* Heart Icon */}
                     <Pressable style={styles.heartContainer}>
                         <SvgImage name="filledHeart" size={20} color="#6FA8FF" />
                     </Pressable>
 
-                    {/* Product Image */}
                     <View style={styles.imageContainer}>
                         <Image
                             source={
@@ -63,7 +57,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) =>
                         />
                     </View>
 
-                    {/* Text Content */}
                     <View style={styles.textContainer}>
                         <Text style={styles.category}>{product.category} Bike</Text>
                         <Text style={styles.title}>{product.name}</Text>

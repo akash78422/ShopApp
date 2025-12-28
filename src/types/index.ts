@@ -3,7 +3,7 @@ export interface Product {
     name: string;
     category: string;
     price: number;
-    image: any; // Using 'any' for require() images, or string for URI
+    image: any;
     description: string;
     specs: {
         [key: string]: string;

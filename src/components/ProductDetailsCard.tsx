@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Pressable } from 'react-native';
 import { theme } from '../theme';
 import LinearGradient from 'react-native-linear-gradient';
 
-// Interface matching the product object structure expected
+
 interface Product {
     name: string;
     description: string;
@@ -34,10 +34,8 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                 height: 400,
             }}
         >
-            {/* Inner Content Padding */}
             <View className="flex-1 px-6 pt-8 pb-4">
 
-                {/* Top Tabs */}
                 <View className="flex-row justify-between mb-8">
                     <Pressable
                         onPress={() => setActiveTab('description')}
@@ -70,12 +68,10 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                     </Pressable>
                 </View>
 
-                {/* Title */}
                 <Text className="text-white text-2xl font-bold uppercase tracking-wider mb-5">
                     {product.name}
                 </Text>
 
-                {/* Description Text */}
                 <ScrollView
                     className="flex-1"
                     showsVerticalScrollIndicator={false}
@@ -87,7 +83,6 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
                         </Text>
                     ) : (
                         <View>
-                            {/* Simple Logic for Specs placeholder if needed, adhering to strict UI constraints */}
                             {product.specs && Object.entries(product.specs).map(([key, value]) => (
                                 <View key={key} className="flex-row justify-between py-2 border-b" style={{ borderBottomColor: theme.colors.tabActive }}>
                                     <Text style={{ color: theme.colors.textDesc }} className="font-medium">{key}</Text>
@@ -100,7 +95,6 @@ export const ProductDetailsCard: React.FC<ProductDetailsCardProps> = ({ product,
 
             </View >
 
-            {/* Bottom Price Bar (Fixed and Full Width) */}
             <View
                 className="absolute bottom-0 left-0 right-0 flex-row items-center justify-between px-8 py-5 rounded-t-[40px]"
                 style={{ backgroundColor: theme.colors.footer }}

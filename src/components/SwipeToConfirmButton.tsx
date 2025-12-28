@@ -41,17 +41,17 @@ export const SwipeToConfirmButton: React.FC<SwipeToConfirmButtonProps> = ({
 
         setIsCompleted(true);
 
-        // Haptic feedback
+
         if (Platform.OS === 'ios') {
             Vibration.vibrate(10);
         } else {
             Vibration.vibrate(50);
         }
 
-        // Trigger callback
+
         onConfirm();
 
-        // Reset after a delay
+
         setTimeout(() => {
             translateX.value = withSpring(0, {
                 damping: 20,
@@ -64,20 +64,20 @@ export const SwipeToConfirmButton: React.FC<SwipeToConfirmButtonProps> = ({
     const gesture = Gesture.Pan()
         .enabled(!disabled && !isCompleted)
         .onUpdate((event) => {
-            // Direct translationX mapping - finger follows exactly
+
             const newValue = Math.max(0, Math.min(event.translationX, maxSwipeDistance));
             translateX.value = newValue;
         })
         .onEnd(() => {
             if (translateX.value >= threshold) {
-                // Complete the swipe
+
                 translateX.value = withSpring(maxSwipeDistance, {
                     damping: 15,
                     stiffness: 150,
                 });
                 runOnJS(handleSuccess)();
             } else {
-                // Spring back to start
+
                 translateX.value = withSpring(0, {
                     damping: 20,
                     stiffness: 150,
@@ -130,7 +130,6 @@ export const SwipeToConfirmButton: React.FC<SwipeToConfirmButtonProps> = ({
             style={[styles.container, disabled && styles.containerDisabled]}
             onLayout={onLayout}
         >
-            {/* Background blur effect */}
             <View style={styles.backgroundBlur}>
                 <LinearGradient
                     colors={['rgba(40, 48, 64, 0.8)', 'rgba(30, 35, 48, 0.9)']}
@@ -140,7 +139,6 @@ export const SwipeToConfirmButton: React.FC<SwipeToConfirmButtonProps> = ({
                 />
             </View>
 
-            {/* Progress fill */}
             <Animated.View style={[styles.progressFill, progressAnimatedStyle]}>
                 <LinearGradient
                     colors={['rgba(52, 200, 232, 0.3)', 'rgba(78, 74, 242, 0.3)']}
@@ -150,12 +148,10 @@ export const SwipeToConfirmButton: React.FC<SwipeToConfirmButtonProps> = ({
                 />
             </Animated.View>
 
-            {/* Center text */}
             <Animated.View style={[styles.textContainer, textAnimatedStyle]} pointerEvents="none">
                 <Text style={styles.text}>{text}</Text>
             </Animated.View>
 
-            {/* Draggable thumb */}
             <GestureDetector gesture={gesture}>
                 <Animated.View style={[styles.thumbContainer, thumbAnimatedStyle]}>
                     <LinearGradient
